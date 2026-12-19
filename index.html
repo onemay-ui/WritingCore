@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>學測作文 7 句骨幹練習</title>
+<meta name="claude:search" content="A mobile phone practice page for English writing: seven core backbone sentences reused across twelve exam-style situations, plus a review section of sentence patterns grouped by essay type (argument, narrative, sequence, description, comparison, letter), each with sample writing prompts and model sentences. Students tap chunks, choose patterns in quizzes, and write a timed 120-150 word essay. Card-based quiz app look; also called an essay skeleton trainer.">
+<style>
+:root{--bg:#f6f4ee;--card:#fff;--ink:#222;--sub:#666;--main:#2f6f5e;--main2:#e3f1ec;--warn:#c0392b;--ok:#2e8b57;--line:#ddd8cc;--hl:#fff3c4}
+@media (prefers-color-scheme:dark){:root{--bg:#1c1e1d;--card:#262a28;--ink:#eee;--sub:#aaa;--main:#6cc3aa;--main2:#26413a;--warn:#ff8a7a;--ok:#6fd49a;--line:#3b413e;--hl:#4a4320}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Helvetica Neue",Arial,"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;font-size:17px;line-height:1.5}
+#app{max-width:520px;margin:0 auto;padding:12px 14px 60px}
+h1{font-size:22px;margin:8px 0 2px}
+h2{font-size:19px;margin:6px 0}
+.sub{color:var(--sub);font-size:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin:10px 0}
+button{font:inherit;color:inherit;cursor:pointer}
+.btn{display:block;width:100%;padding:13px;border-radius:12px;border:0;background:var(--main);color:#fff;font-weight:700;margin:8px 0}
+.btn.ghost{background:var(--main2);color:var(--main)}
+.btn:disabled{opacity:.4}
+.top{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+.back{border:1px solid var(--line);background:var(--card);border-radius:10px;padding:6px 12px}
+.grow{flex:1}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.sc{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 10px;text-align:center}
+.sc .em{font-size:30px}
+.sc b{display:block;margin-top:2px}
+.sc small{color:var(--sub)}
+.seg{display:flex;gap:6px}
+.seg button{flex:1;padding:8px 4px;border:1px solid var(--line);background:var(--card);border-radius:10px;font-size:14px}
+.seg button.on{background:var(--main);color:#fff;border-color:var(--main)}
+.chip{display:inline-block;background:var(--main2);color:var(--main);border-radius:20px;padding:2px 10px;font-size:13px;font-weight:700}
+.zh{font-size:18px;margin:8px 0}
+.dots{display:flex;gap:5px;margin:6px 0}
+.dots i{flex:1;height:6px;border-radius:3px;background:var(--line)}
+.dots i.on{background:var(--main)}
+.ans{min-height:64px;border:2px dashed var(--line);border-radius:12px;padding:8px;display:flex;flex-wrap:wrap;gap:6px;align-items:flex-start;align-content:flex-start}
+.ans.bad{border-color:var(--warn);animation:sh .4s}
+.ans.ok{border-color:var(--ok)}
+@keyframes sh{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.bank{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.ck{border:1px solid var(--main);background:var(--card);color:var(--ink);border-radius:10px;padding:9px 12px;font-size:17px}
+.ck.in{background:var(--main2)}
+.ck.hint{background:var(--hl);border-color:#d4a800}
+.opt{display:block;width:100%;text-align:left;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:12px;margin:8px 0;font-size:17px}
+.opt.bad{border-color:var(--warn);color:var(--warn);opacity:.7}
+.opt.ok{border-color:var(--ok);background:var(--main2);font-weight:700}
+.en{font-size:19px;line-height:1.6}
+.en b{background:var(--hl);border-radius:4px;padding:0 2px}
+.msg{min-height:24px;font-weight:700}
+.msg.ok{color:var(--ok)}.msg.bad{color:var(--warn)}
+.say{border:1px solid var(--line);background:var(--card);border-radius:50%;width:40px;height:40px;font-size:18px}
+textarea{width:100%;font:inherit;font-size:17px;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);resize:vertical}
+.wc{position:sticky;top:0;background:var(--bg);padding:6px 0;z-index:5;border-bottom:1px solid var(--line)}
+.bar{height:8px;background:var(--line);border-radius:4px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--main);width:0}
+.chk{display:flex;gap:4px;margin-top:6px}
+.chk span{flex:1;text-align:center;font-size:12px;padding:2px 0;border-radius:6px;background:var(--line)}
+.chk span.on{background:var(--ok);color:#fff}
+details summary{cursor:pointer;color:var(--main);font-size:14px;margin:4px 0}
+.tbl{width:100%;border-collapse:collapse;font-size:14px}
+.tbl td,.tbl th{border-bottom:1px solid var(--line);padding:5px 4px;text-align:left;vertical-align:top}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#333;color:#fff;padding:8px 16px;border-radius:20px;font-size:14px;z-index:9}
+.lab{font-size:13px;color:var(--sub);margin:10px 0 2px}
+.time{font-variant-numeric:tabular-nums;font-weight:700}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+"use strict";
+/* ---------- 資料 ---------- */
+var SLOTS=[
+ {label:"點題/描述圖一",dis:["In conclusion,","Finally,","As far as I'm concerned,"],pre:null},
+ {label:"對比/描述圖二",dis:["In the first picture,","In conclusion,","At first,"],pre:null},
+ {label:"表達立場",dis:["In conclusion,","Meanwhile,","For example,"],pre:"As far as I'm concerned, "},
+ {label:"時序事件",dis:["in conclusion,","for example,","as far as I'm concerned,"],pre:"At first, ",tip:"記得用 but all of a sudden,"},
+ {label:"結果/發現",dis:["As soon as","Despite","Before long,"],pre:"It was not until ",tip:"記得接 that I realized…"},
+ {label:"感悟",dis:["Nevertheless,","Meanwhile,","For example,"],pre:"This experience taught me that "},
+ {label:"結論",dis:["At first,","For example,","Meanwhile,"],pre:"In conclusion, "}
+];
+var SC=[
+{id:"typhoon",em:"🌀",name:"颱風假",task:"兩張圖:一張颱風來襲、一張天晴卻放假。第一段描述圖片,第二段寫你對颱風假的看法與經驗。(114 學測題型)",s:[
+ {pat:"In the first picture,",en:"In the first picture,|a strong typhoon|is hitting the city.",zh:"第一張圖中,強烈颱風正侵襲這座城市。"},
+ {pat:"In the second picture,",en:"In the second picture,|the sky is clear,|but students|are still enjoying a typhoon day off.",zh:"第二張圖中,天空晴朗,學生卻仍在享受颱風假。"},
+ {pat:"As far as I'm concerned,",en:"As far as I'm concerned,|a typhoon day off|is necessary|when the weather is dangerous.",zh:"就我而言,天氣危險時放颱風假是必要的。"},
+ {pat:"all of a sudden,",en:"At first,|I was happy,|but all of a sudden,|the power went out.",zh:"起初我很開心,但突然間停電了。"},
+ {pat:"It was not until",en:"It was not until|the next morning|that I realized|many trees had fallen down.",zh:"直到隔天早上,我才發現許多樹倒了。"},
+ {pat:"This experience taught me that",en:"This experience taught me that|safety|is more important|than a free day.",zh:"這次經驗讓我學到,安全比一天假期更重要。"},
+ {pat:"In conclusion,",en:"In conclusion,|I strongly believe that|typhoon days off|protect us.",zh:"總之,我堅信颱風假能保護我們。"}]},
+{id:"phone",em:"📱",name:"手機限制",task:"學校該不該限制學生使用手機?第一段說明現況與爭議,第二段寫你的看法與個人經驗。",s:[
+ {pat:"Nowadays,",en:"Nowadays,|many students|use their phones|all day long.",zh:"現今許多學生整天使用手機。"},
+ {pat:"However,",en:"However,|using phones too much|can hurt our studies.",zh:"然而,過度使用手機會傷害學業。"},
+ {pat:"As far as I'm concerned,",en:"As far as I'm concerned,|schools should|limit phone use|in class.",zh:"就我而言,學校應該限制課堂上使用手機。"},
+ {pat:"all of a sudden,",en:"At first,|I thought it was fun,|but all of a sudden,|I couldn't stop playing games.",zh:"起初我覺得有趣,但突然間我停不下來打遊戲。"},
+ {pat:"It was not until",en:"It was not until|my grades dropped|that I realized|I had wasted a lot of time.",zh:"直到成績下滑,我才發現浪費了很多時間。"},
+ {pat:"This experience taught me that",en:"This experience taught me that|self-control|is the key|to good habits.",zh:"這次經驗讓我學到,自制力是養成好習慣的關鍵。"},
+ {pat:"In conclusion,",en:"In conclusion,|I strongly believe that|limiting phones|helps us focus.",zh:"總之,我堅信限制手機能幫助我們專心。"}]},
+{id:"job",em:"💼",name:"第一次打工",task:"青少年適合打工嗎?第一段說明打工的現象與可能的影響,第二段寫你的看法與經驗。",s:[
+ {pat:"Nowadays,",en:"Nowadays,|more and more teenagers|take part-time jobs|during vacations.",zh:"現今越來越多青少年在假期打工。"},
+ {pat:"However,",en:"However,|working too long|may affect their studies.",zh:"然而,工作太久可能影響課業。"},
+ {pat:"As far as I'm concerned,",en:"As far as I'm concerned,|a part-time job|is a good way|to learn responsibility.",zh:"就我而言,打工是學習責任感的好方法。"},
+ {pat:"all of a sudden,",en:"At first,|I felt excited,|but all of a sudden,|I made a big mistake at work.",zh:"起初我很興奮,但突然間我在工作上犯了大錯。"},
+ {pat:"It was not until",en:"It was not until|my boss helped me|that I realized|everyone makes mistakes.",zh:"直到老闆幫助我,我才明白每個人都會犯錯。"},
+ {pat:"This experience taught me that",en:"This experience taught me that|earning money|is not easy|and I should value it.",zh:"這次經驗讓我學到,賺錢不容易,我應該珍惜。"},
+ {pat:"In conclusion,",en:"In conclusion,|I strongly believe that|a part-time job|makes teenagers grow up.",zh:"總之,我堅信打工能讓青少年成長。"}]},
+{id:"event",em:"🎪",name:"社團/校慶",task:"學校舉辦活動,你會參加嗎?第一段說明活動與不同看法,第二段寫你的看法與一次參加活動的經驗。",s:[
+ {pat:"Nowadays,",en:"Nowadays,|many schools|hold events|to bring students together.",zh:"現今許多學校舉辦活動,讓學生聚在一起。"},
+ {pat:"However,",en:"However,|some students|don't want to join them.",zh:"然而,有些學生不想參加。"},
+ {pat:"As far as I'm concerned,",en:"As far as I'm concerned,|school events|are worth joining|because we can make friends.",zh:"就我而言,學校活動值得參加,因為我們能交朋友。"},
+ {pat:"all of a sudden,",en:"At first,|our group was excited,|but all of a sudden,|we argued about the plan.",zh:"起初我們這組很興奮,但突然間我們為了計畫吵了起來。"},
+ {pat:"It was not until",en:"It was not until|we talked calmly|that I realized|good communication is important.",zh:"直到我們冷靜討論,我才明白良好溝通很重要。"},
+ {pat:"This experience taught me that",en:"This experience taught me that|teamwork|makes hard things|much easier.",zh:"這次經驗讓我學到,團隊合作讓困難的事容易得多。"},
+ {pat:"In conclusion,",en:"In conclusion,|I strongly believe that|school events|bring us closer.",zh:"總之,我堅信學校活動讓我們更親近。"}]},
+{id:"trip",em:"🧳",name:"難忘旅行",task:"寫一次難忘的旅行。第一段說明旅行對你的意義,第二段寫旅途中發生的事與你學到的。",s:[
+ {pat:"Nowadays,",en:"Nowadays,|traveling|is a popular way|to relax.",zh:"現今旅行是很受歡迎的放鬆方式。"},
+ {pat:"However,",en:"However,|a trip does not always|go as planned.",zh:"然而,旅行不一定照計畫進行。"},
+ {pat:"As far as I'm concerned,",en:"As far as I'm concerned,|traveling|is a great way|to widen our views.",zh:"就我而言,旅行是開拓視野的好方法。"},
+ {pat:"all of a sudden,",en:"At first,|we enjoyed the city,|but all of a sudden,|we got lost.",zh:"起初我們很享受這座城市,但突然間我們迷路了。"},
+ {pat:"It was not until",en:"It was not until|a kind stranger helped us|that I realized|people are friendly everywhere.",zh:"直到一位好心的陌生人幫助我們,我才發現到處都有友善的人。"},
+ {pat:"This experience taught me that",en:"This experience taught me that|a small kindness|can mean a lot|to others.",zh:"這次經驗讓我學到,一點小善意對別人意義重大。"},
+ {pat:"In conclusion,",en:"In conclusion,|I strongly believe that|traveling|makes our lives richer.",zh:"總之,我堅信旅行讓我們的生活更豐富。"}]},
+{id:"green",em:"♻️",name:"志工/環保",task:"你認為個人能為環境做些什麼?第一段說明環境問題與不同看法,第二段寫你的看法與參與經驗。",s:[
+ {pat:"Nowadays,",en:"Nowadays,|pollution|is a serious problem|around the world.",zh:"現今污染是全世界的嚴重問題。"},
+ {pat:"However,",en:"However,|many people think|one person can't help.",zh:"然而,許多人認為一個人幫不上忙。"},
+ {pat:"As far as I'm concerned,",en:"As far as I'm concerned,|everyone can help|the earth|in small ways.",zh:"就我而言,每個人都能以小方法幫助地球。"},
+ {pat:"all of a sudden,",en:"At first,|I only wanted to try,|but all of a sudden,|I saw trash everywhere on the beach.",zh:"起初我只是想試試,但突然間我看到沙灘到處都是垃圾。"},
+ {pat:"It was not until",en:"It was not until|I picked up the trash|that I realized|how much plastic there was.",zh:"直到我撿起垃圾,我才發現塑膠有多少。"},
+ {pat:"This experience taught me that",en:"This experience taught me that|small actions|can make|a big difference.",zh:"這次經驗讓我學到,小行動能帶來大改變。"},
+ {pat:"In conclusion,",en:"In conclusion,|I strongly believe that|if everyone does a little,|the world will be better.",zh:"總之,我堅信只要人人都做一點,世界會更好。"}]},
+{id:"exam",em:"😰",name:"考試壓力",task:"面對考試壓力,你怎麼調適?第一段說明學生常有的壓力,第二段寫你的看法與經驗。",s:[
+ {pat:"Nowadays,",en:"Nowadays,|many students|feel stressed|about exams.",zh:"現今許多學生對考試感到壓力。"},
+ {pat:"However,",en:"However,|too much stress|can make us tired and unhappy.",zh:"然而,壓力太大會使我們疲累又不快樂。"},
+ {pat:"As far as I'm concerned,",en:"As far as I'm concerned,|we should|find a way|to relax.",zh:"就我而言,我們應該找到放鬆的方法。"},
+ {pat:"all of a sudden,",en:"At first,|I studied every night,|but all of a sudden,|I felt too tired to focus.",zh:"起初我每晚讀書,但突然間我累得無法專心。"},
+ {pat:"It was not until",en:"It was not until|I took a short walk|that I realized|a break can help me think.",zh:"直到我散步一下,我才發現休息能幫助思考。"},
+ {pat:"This experience taught me that",en:"This experience taught me that|balance|is important|for both study and health.",zh:"這次經驗讓我學到,讀書與健康要取得平衡。"},
+ {pat:"In conclusion,",en:"In conclusion,|I strongly believe that|taking breaks|makes us study better.",zh:"總之,我堅信適度休息讓我們讀得更好。"}]},
+{id:"social",em:"💬",name:"社群媒體",task:"社群媒體對青少年利大於弊嗎?第一段說明現象與爭議,第二段寫你的看法與經驗。",s:[
+ {pat:"Nowadays,",en:"Nowadays,|social media|is a big part|of teenagers' lives.",zh:"現今社群媒體是青少年生活的重要部分。"},
+ {pat:"However,",en:"However,|spending too much time online|may hurt our real friendships.",zh:"然而,花太多時間上網可能傷害真實的友誼。"},
+ {pat:"As far as I'm concerned,",en:"As far as I'm concerned,|social media|is useful|if we use it wisely.",zh:"就我而言,聰明使用的話社群媒體很有用。"},
+ {pat:"all of a sudden,",en:"At first,|I posted photos every day,|but all of a sudden,|I felt tired of comparing myself with others.",zh:"起初我天天發照片,但突然間我厭倦拿自己跟別人比較。"},
+ {pat:"It was not until",en:"It was not until|I put my phone away|that I realized|real chats make me happier.",zh:"直到我把手機收起來,我才發現真實的聊天讓我更快樂。"},
+ {pat:"This experience taught me that",en:"This experience taught me that|online likes|cannot replace|real friends.",zh:"這次經驗讓我學到,網路按讚無法取代真朋友。"},
+ {pat:"In conclusion,",en:"In conclusion,|I strongly believe that|we should use social media|with care.",zh:"總之,我堅信我們應謹慎使用社群媒體。"}]},
+{id:"robot",em:"🤖",name:"機器人小幫手",task:"如果有一個機器人能幫你解決生活中的問題,你希望它做什麼?第一段描述你遇到的問題,第二段說明機器人如何幫忙及原因。(113 學測題型)",s:[
+ {pat:"Nowadays,",en:"Nowadays,|many teenagers|are busy|with homework and activities.",zh:"現今許多青少年忙於功課與活動。"},
+ {pat:"However,",en:"However,|we often forget|important things.",zh:"然而,我們常忘記重要的事。"},
+ {pat:"As far as I'm concerned,",en:"As far as I'm concerned,|a helper robot|would be very useful|in our daily life.",zh:"就我而言,小幫手機器人在日常生活中會很有用。"},
+ {pat:"all of a sudden,",en:"At first,|I tried to remember everything,|but all of a sudden,|I forgot my homework.",zh:"起初我試著記住一切,但突然間我忘了帶作業。"},
+ {pat:"It was not until",en:"It was not until|my teacher gave me a zero|that I realized|I needed a better way.",zh:"直到老師給我零分,我才發現我需要更好的方法。"},
+ {pat:"This experience taught me that",en:"This experience taught me that|a little help|can save|a lot of time.",zh:"這次經驗讓我學到,一點協助能省下很多時間。"},
+ {pat:"In conclusion,",en:"In conclusion,|I strongly believe that|a robot helper|would make our lives easier.",zh:"總之,我堅信機器人小幫手會讓我們的生活更輕鬆。"}]},
+{id:"friend",em:"🤝",name:"友誼誤會",task:"寫一次與朋友發生誤會的經驗。第一段說明友誼的重要,第二段寫事情經過與你的想法。",s:[
+ {pat:"Nowadays,",en:"Nowadays,|friends|are important|in a teenager's life.",zh:"現今朋友在青少年生活中很重要。"},
+ {pat:"However,",en:"However,|even close friends|sometimes have arguments.",zh:"然而,即使是好朋友有時也會爭吵。"},
+ {pat:"As far as I'm concerned,",en:"As far as I'm concerned,|honest talk|is the best way|to solve problems.",zh:"就我而言,誠實溝通是解決問題的最好方法。"},
+ {pat:"all of a sudden,",en:"At first,|I was angry at my friend,|but all of a sudden,|I missed our happy times.",zh:"起初我對朋友很生氣,但突然間我想念我們快樂的時光。"},
+ {pat:"It was not until",en:"It was not until|I said sorry first|that I realized|she was also waiting for me.",zh:"直到我先道歉,我才發現她也在等我。"},
+ {pat:"This experience taught me that",en:"This experience taught me that|a few kind words|can mend|a broken friendship.",zh:"這次經驗讓我學到,幾句善意的話能修補破裂的友誼。"},
+ {pat:"In conclusion,",en:"In conclusion,|I strongly believe that|true friends|always forgive each other.",zh:"總之,我堅信真正的朋友總是會互相原諒。"}]},
+{id:"sport",em:"🏃",name:"運動健康",task:"你覺得運動對學生重要嗎?第一段說明學生的生活型態,第二段寫你的看法與經驗。",s:[
+ {pat:"Nowadays,",en:"Nowadays,|many students|sit all day|at school and at home.",zh:"現今許多學生在學校和家裡整天坐著。"},
+ {pat:"However,",en:"However,|lack of exercise|can hurt our health.",zh:"然而,缺乏運動會傷害健康。"},
+ {pat:"As far as I'm concerned,",en:"As far as I'm concerned,|everyone should|exercise|at least three times a week.",zh:"就我而言,每個人每週至少應運動三次。"},
+ {pat:"all of a sudden,",en:"At first,|I hated running,|but all of a sudden,|my classmates asked me to join their team.",zh:"起初我討厭跑步,但突然間同學邀我加入他們的隊伍。"},
+ {pat:"It was not until",en:"It was not until|I practiced with them|that I realized|exercise is fun with friends.",zh:"直到我和他們一起練習,我才發現和朋友一起運動很有趣。"},
+ {pat:"This experience taught me that",en:"This experience taught me that|a healthy body|helps us think|more clearly.",zh:"這次經驗讓我學到,健康的身體幫助我們思考更清楚。"},
+ {pat:"In conclusion,",en:"In conclusion,|I strongly believe that|exercise|makes students happier.",zh:"總之,我堅信運動讓學生更快樂。"}]},
+{id:"thanks",em:"🙏",name:"感謝一個人",task:"寫一件讓你想感謝某人的事。第一段說明為何要表達感謝,第二段寫這個人與發生的事。",s:[
+ {pat:"Nowadays,",en:"Nowadays,|we often forget|to say thank you|to the people around us.",zh:"現今我們常忘記對身邊的人說謝謝。"},
+ {pat:"However,",en:"However,|a small thank-you|can make someone's day.",zh:"然而,一句小小的謝謝能讓人整天開心。"},
+ {pat:"As far as I'm concerned,",en:"As far as I'm concerned,|my mother|is the person|I want to thank most.",zh:"就我而言,我媽媽是我最想感謝的人。"},
+ {pat:"all of a sudden,",en:"At first,|I thought her advice was boring,|but all of a sudden,|I understood how much she cared.",zh:"起初我覺得她的建議很無聊,但突然間我明白她多關心我。"},
+ {pat:"It was not until",en:"It was not until|I failed an exam|that I realized|she was always on my side.",zh:"直到考試失敗,我才發現她一直站在我這邊。"},
+ {pat:"This experience taught me that",en:"This experience taught me that|family love|is quiet|but strong.",zh:"這次經驗讓我學到,家人的愛安靜卻堅強。"},
+ {pat:"In conclusion,",en:"In conclusion,|I strongly believe that|saying thanks|brings people closer.",zh:"總之,我堅信說聲謝謝能拉近人與人的距離。"}]}
+];
+
+var GEN=[
+{id:"arg",em:"⚖️",name:"論說",use:"看法題、優缺點、該不該……",flow:["立場","理由①","理由②","讓步/反面","結論"],L:[
+["In my opinion,","op","表達看法","In my opinion, students should learn to cook.","我認為學生應該學做菜。"],
+["I strongly believe that","op","強烈相信","I strongly believe that reading makes us wiser.","我堅信閱讀讓我們更有智慧。"],
+["The main reason is that","rs","主要理由","The main reason is that exercise keeps us healthy.","主要理由是運動讓我們健康。"],
+["First of all,","f1","首先","First of all, it saves a lot of time.","首先,這能省下很多時間。"],
+["Besides,","ad","此外","Besides, it helps us make new friends.","此外,這能幫我們交新朋友。"],
+["For example,","ex","舉例","For example, I walk to school every day.","例如我每天走路上學。"],
+["Although","cn","雖然(讓步)","Although it is fun, it takes too much time.","雖然有趣,但花太多時間。"],
+["Therefore,","rt","因此(結果)","Therefore, schools should offer more choices.","因此學校應提供更多選擇。"],
+["In conclusion,","cl","總結","In conclusion, safety comes first.","總之,安全第一。"]]},
+{id:"nar",em:"📖",name:"敘事",use:"難忘的經驗、一次旅行、一件事",flow:["背景","起因","經過","結果","感悟"],L:[
+["I will never forget the day when","bg","永遠忘不了那天","I will never forget the day when I rode a bike alone.","我永遠忘不了我第一次獨自騎車的那天。"],
+["Last summer,","tm","時間背景","Last summer, my family went to Hualien.","去年夏天,我們全家去了花蓮。"],
+["At first,","f1","起初","At first, I felt nervous.","起初我覺得緊張。"],
+["All of a sudden,","sd","突然間","All of a sudden, it started to rain.","突然間下起雨來。"],
+["It was not until","nu","直到……才","It was not until midnight that we got home.","直到半夜我們才到家。"],
+["As a result,","rt","結果","As a result, we missed the last bus.","結果我們錯過了末班車。"],
+["Looking back,","rf","回頭看","Looking back, I am glad I tried.","回頭看,我很高興我試過了。"],
+["This experience taught me that","ls","學到的事","This experience taught me that patience pays off.","這次經驗讓我學到耐心會有回報。"]]},
+{id:"seq",em:"⏱️",name:"時序",use:"流程、步驟、一天的活動、做一道菜",flow:["開始","接著","同時","不久","最後"],L:[
+["First,","f1","第一步","First, wash the rice.","首先,把米洗乾淨。"],
+["Next,","nx","接著","Next, add some water.","接著加一些水。"],
+["After that,","af","在那之後","After that, we waited for ten minutes.","在那之後,我們等了十分鐘。"],
+["Meanwhile,","mw","同時","Meanwhile, my brother set the table.","同時,我弟弟擺好餐桌。"],
+["Before long,","bl","不久之後","Before long, the smell filled the kitchen.","不久,香味就充滿廚房。"],
+["As soon as","as","一……就……","As soon as the rice was ready, we started to eat.","飯一煮好,我們就開始吃。"],
+["By the time","bt","等到……的時候","By the time I arrived, the show had started.","等我到的時候,表演已經開始了。"],
+["Finally,","fn","最後","Finally, we cleaned up together.","最後,我們一起收拾乾淨。"]]},
+{id:"des",em:"🖼️",name:"描述",use:"看圖寫作、介紹人物或地點",flow:["整體印象","位置①","位置②","特色","感受"],L:[
+["On the left,","ps","位置:左邊","On the left, a girl is reading a book.","左邊有個女孩在看書。"],
+["In the background,","bg2","位置:背景","In the background, there are tall mountains.","背景有高聳的山。"],
+["It is famous for","fm","以……聞名","It is famous for its night market.","它以夜市聞名。"],
+["What impresses me most is that","im","最令我印象深刻","What impresses me most is that people are friendly.","最令我印象深刻的是人們很友善。"],
+["Judging from","jd","從……判斷","Judging from their smiles, they are having fun.","從他們的笑容判斷,他們玩得很開心。"],
+["seems to","lk","似乎","The man seems to be very happy.","那位男士似乎很開心。"]]},
+{id:"cmp",em:"🔀",name:"比較/正反",use:"兩種做法比較、優缺點、兩種看法",flow:["引入話題","一方面","另一方面","比較","選擇"],L:[
+["On the one hand,","h1","一方面","On the one hand, it is cheap.","一方面,它很便宜。"],
+["On the other hand,","h2","另一方面","On the other hand, it is not safe.","另一方面,它不安全。"],
+["In contrast,","ct","相反地","In contrast, my sister likes staying home.","相反地,我姊姊喜歡待在家。"],
+["Similarly,","sm","同樣地","Similarly, my brother loves music.","同樣地,我哥哥也愛音樂。"],
+["Compared with","cp","與……相比","Compared with cities, villages are quieter.","與城市相比,鄉村比較安靜。"],
+["Despite","dp","儘管","Despite the rain, we kept walking.","儘管下雨,我們繼續走。"]]},
+{id:"let",em:"✉️",name:"書信",use:"建議信、感謝信、邀請信",flow:["寫信目的","回應/關心","主要內容","提出建議或邀請","結尾期待"],L:[
+["I'm writing to","wr","來信目的","I'm writing to thank you for your help.","我寫信是要謝謝你的幫忙。"],
+["I'm sorry to hear that","sy","聽到……很遺憾","I'm sorry to hear that you are sick.","聽到你生病了我很遺憾。"],
+["You'd better","ab","你最好","You'd better go to bed early.","你最好早點睡。"],
+["Why not","wn","何不","Why not talk to your teacher?","何不跟老師談談?"],
+["I really appreciate","ap","非常感謝","I really appreciate your kindness.","我非常感謝你的好意。"],
+["I'm looking forward to","lf","期待","I'm looking forward to seeing you.","我期待見到你。"],
+["Please let me know if","pl","請告訴我是否","Please let me know if you can come.","請告訴我你是否能來。"]]}
+];
+
+var GSC={
+arg:[
+{t:"制服要不要取消",task:"學校是否應取消制服?寫出你的看法與兩個理由。",st:[
+["In my opinion,","In my opinion, schools should keep school uniforms.","我認為學校應該保留制服。"],
+["First of all,","First of all, uniforms make every student look equal.","首先,制服讓每位學生看起來平等。"],
+["Besides,","Besides, they save time because we don't need to choose clothes.","此外,制服省時間,因為不用挑衣服。"],
+["Although","Although uniforms may feel hot in summer, they are easy to take care of.","雖然夏天穿制服可能很熱,但它們很好整理。"],
+["In conclusion,","In conclusion, I strongly believe that uniforms do more good than harm.","總之,我堅信制服利大於弊。"]]},
+{t:"校園飲料販賣機",task:"學校是否應在校園設置飲料販賣機?寫出你的立場與理由。",st:[
+["As far as I'm concerned,","As far as I'm concerned, schools should not put drink machines on campus.","就我而言,學校不應在校園設置飲料販賣機。"],
+["The main reason is that","The main reason is that sweet drinks are bad for our health.","主要理由是含糖飲料對健康不好。"],
+["For example,","For example, many students drink three cups of bubble tea every week.","例如許多學生每週喝三杯珍珠奶茶。"],
+["Although","Although some students need drinks on hot days, water is a better choice.","雖然有些學生在大熱天需要飲料,但水是更好的選擇。"],
+["Therefore,","Therefore, schools should offer free water instead.","因此學校應改提供免費飲用水。"]]}],
+nar:[
+{t:"第一次獨自搭車",task:"寫一次第一次獨自出遠門的經驗,包含經過與你學到的事。",st:[
+["I will never forget the day when","I will never forget the day when I took the train alone for the first time.","我永遠忘不了我第一次獨自搭火車的那天。"],
+["At first,","At first, I felt excited and a little nervous.","起初我覺得興奮又有點緊張。"],
+["All of a sudden,","All of a sudden, I realized I had taken the wrong train.","突然間我發現自己搭錯車了。"],
+["As a result,","As a result, I arrived at my aunt's house two hours late.","結果我晚了兩小時才到阿姨家。"],
+["This experience taught me that","This experience taught me that asking for help is not shameful.","這次經驗讓我學到,開口求助並不丟臉。"]]},
+{t:"一場比賽",task:"寫一次參加比賽或表演的經驗,說明過程、結果與感想。",st:[
+["Last summer,","Last summer, I joined a dance contest with my classmates.","去年夏天,我和同學參加了舞蹈比賽。"],
+["At first,","At first, we practiced after school every day.","起初我們每天放學後練習。"],
+["It was not until","It was not until the day before the contest that I felt really afraid.","直到比賽前一天,我才真的感到害怕。"],
+["As a result,","As a result, we forgot our steps, but the audience still clapped for us.","結果我們忘了舞步,但觀眾仍為我們鼓掌。"],
+["Looking back,","Looking back, I am proud that we never gave up.","回頭看,我為我們沒有放棄感到驕傲。"]]}],
+seq:[
+{t:"做一道簡單料理",task:"說明你如何做一道簡單的料理,按先後順序寫出步驟。",st:[
+["First,","First, I wash the vegetables and cut them into small pieces.","首先,我把蔬菜洗好並切成小塊。"],
+["Next,","Next, I heat the pan and add a little oil.","接著,我加熱鍋子並放一點油。"],
+["Meanwhile,","Meanwhile, my brother cooks the rice.","同時,我弟弟煮飯。"],
+["Before long,","Before long, the whole kitchen smells wonderful.","不久,整間廚房都香噴噴的。"],
+["Finally,","Finally, we sit down and enjoy dinner together.","最後,我們坐下來一起享用晚餐。"]]},
+{t:"平日的早晨",task:"寫出你上學日早晨的活動,按時間順序說明。",st:[
+["As soon as","As soon as my alarm rings, I get out of bed.","鬧鐘一響,我就起床。"],
+["After that,","After that, I brush my teeth and eat breakfast.","之後,我刷牙並吃早餐。"],
+["Meanwhile,","Meanwhile, my mother prepares my lunch box.","同時,媽媽幫我準備便當。"],
+["By the time","By the time I leave home, it is already seven o'clock.","等我出門時,已經七點了。"],
+["Finally,","Finally, I run to the bus stop and catch the bus.","最後,我跑到公車站趕上公車。"]]}],
+des:[
+{t:"夜市圖片",task:"請描述一張夜市的圖片:整體印象、各處景象、特色與你的感受。",st:[
+["Judging from","Judging from the picture, this night market is very popular.","從圖片判斷,這個夜市很受歡迎。"],
+["On the left,","On the left, a vendor is selling fried chicken.","左邊有位攤販在賣炸雞。"],
+["In the background,","In the background, colorful lights shine above the crowd.","背景中,彩色燈光照亮人群上方。"],
+["It is famous for","It is famous for its delicious street food.","它以美味的街頭小吃聞名。"],
+["What impresses me most is that","What impresses me most is that everyone looks so happy.","最令我印象深刻的是每個人看起來都很開心。"]]},
+{t:"介紹我的家鄉",task:"向外國朋友介紹你的家鄉:整體印象、景色、特色與你的感受。",st:[
+["seems to","My hometown seems to be quiet, but it is full of life.","我的家鄉看起來很安靜,卻充滿生命力。"],
+["In the background,","In the background, green mountains surround the town.","遠處有綠色山脈環繞小鎮。"],
+["On the left,","On the left, there is an old temple that is over 100 years old.","左邊有一間超過百年的老廟。"],
+["It is famous for","It is famous for its sweet pineapple cakes.","它以香甜的鳳梨酥聞名。"],
+["What impresses me most is that","What impresses me most is that neighbors always greet each other.","最令我印象深刻的是鄰居總是互相打招呼。"]]}],
+cmp:[
+{t:"線上課 vs 實體課",task:"比較線上課與實體課,說明各自優缺點,並寫出你的選擇。",st:[
+["Compared with","Compared with online classes, face-to-face classes are more lively.","與線上課相比,實體課更生動。"],
+["On the one hand,","On the one hand, online classes save travel time.","一方面,線上課省下通勤時間。"],
+["On the other hand,","On the other hand, we can't ask questions easily.","另一方面,我們不容易提問。"],
+["In contrast,","In contrast, in a real classroom, we can talk with teachers right away.","相反地,在真正的教室裡,我們可以馬上和老師討論。"],
+["Despite","Despite the convenience of online classes, I prefer going to school.","儘管線上課很方便,我還是喜歡去學校。"]]},
+{t:"住城市 vs 鄉村",task:"比較住在城市與鄉村的差異,並說明你想住哪裡。",st:[
+["Compared with","Compared with cities, villages are quieter and cleaner.","與城市相比,鄉村更安靜、更乾淨。"],
+["On the one hand,","On the one hand, life in the village is relaxing.","一方面,鄉村生活很放鬆。"],
+["On the other hand,","On the other hand, there are fewer shops and jobs.","另一方面,商店和工作機會比較少。"],
+["Similarly,","Similarly, big cities have their own problems, such as heavy traffic.","同樣地,大城市也有自己的問題,例如交通壅塞。"],
+["Despite","Despite the noise, I would still choose to live in a city.","儘管很吵,我仍會選擇住在城市。"]]}],
+let:[
+{t:"給朋友的建議信",task:"朋友因考試壓力大而沮喪,請寫信給他,表達關心並提出建議。",st:[
+["I'm writing to","I'm writing to give you some advice about your exams.","我寫信是想給你一些關於考試的建議。"],
+["I'm sorry to hear that","I'm sorry to hear that you feel stressed.","聽到你感到壓力很大,我很遺憾。"],
+["You'd better","You'd better make a study plan and sleep early.","你最好訂個讀書計畫並早點睡。"],
+["Why not","Why not ask your teacher for help when you are stuck?","遇到困難時,何不請老師幫忙?"],
+["I'm looking forward to","I'm looking forward to hearing good news from you.","我期待聽到你的好消息。"]]},
+{t:"邀請朋友參加派對",task:"寫信邀請朋友參加你的生日派對,說明時間並表達感謝。",st:[
+["I'm writing to","I'm writing to invite you to my birthday party.","我寫信是要邀請你參加我的生日派對。"],
+["I'm sorry to hear that","I'm sorry to hear that you were sick last week, and I hope you feel better now.","聽說你上週生病了,我很遺憾,希望你現在好多了。"],
+["I really appreciate","I really appreciate your help with my homework, so I want to celebrate with you.","我很感謝你幫我寫功課,所以想和你一起慶祝。"],
+["Please let me know if","Please let me know if you can come on Saturday.","請告訴我你星期六能不能來。"],
+["I'm looking forward to","I'm looking forward to seeing you there.","我期待在那裡見到你。"]]}]
+};
+
+GSC.arg.push(
+{t:"學生該不該做家事",task:"學生是否應該在家做家事?寫出你的立場與兩個理由。",st:[
+["I strongly believe that","I strongly believe that students should do housework at home.","我堅信學生應該在家做家事。"],
+["The main reason is that","The main reason is that it teaches us to be responsible.","主要理由是這能教我們負責。"],
+["For example,","For example, cooking dinner once a week helps me understand my parents' hard work.","例如每週煮一次晚餐,讓我明白父母的辛苦。"],
+["Although","Although we have a lot of homework, we can still spare twenty minutes.","雖然功課很多,我們仍能挪出二十分鐘。"],
+["Therefore,","Therefore, every family should share housework fairly.","因此每個家庭都應公平分擔家事。"]]},
+{t:"該不該用 AI 寫作業",task:"學生可以用 AI 幫忙寫作業嗎?寫出你的看法與理由。",st:[
+["In my opinion,","In my opinion, students should not let AI write their homework.","我認為學生不該讓 AI 代寫作業。"],
+["First of all,","First of all, we cannot learn anything if we copy answers.","首先,抄答案我們什麼都學不到。"],
+["Besides,","Besides, teachers can easily find out who uses AI.","此外,老師很容易發現誰用了 AI。"],
+["Although","Although AI is a helpful tool, we should use it to check our ideas, not to replace them.","雖然 AI 是有用的工具,我們應該用它檢查想法,而不是取代想法。"],
+["In conclusion,","In conclusion, AI should be our helper, not our writer.","總之,AI 該是我們的幫手,而不是代筆。"]]});
+GSC.nar.push(
+{t:"學騎腳踏車",task:"寫一次學會新技能的經驗,說明過程、結果與你學到的事。",st:[
+["Last summer,","Last summer, my father decided to teach me how to ride a bike.","去年夏天,爸爸決定教我騎腳踏車。"],
+["At first,","At first, I fell down again and again.","起初我一次又一次摔倒。"],
+["It was not until","It was not until the fifth day that I could keep my balance.","直到第五天我才保持住平衡。"],
+["As a result,","As a result, I rode around the park by myself.","結果我自己騎著車繞了公園一圈。"],
+["This experience taught me that","This experience taught me that practice makes progress.","這次經驗讓我學到,練習帶來進步。"]]},
+{t:"弄丟錢包",task:"寫一次意外的經驗(弄丟東西、遇到幫助),說明經過與你的感想。",st:[
+["I will never forget the day when","I will never forget the day when I lost my wallet on the bus.","我永遠忘不了我在公車上弄丟錢包的那天。"],
+["At first,","At first, I was too shocked to say anything.","起初我嚇得說不出話。"],
+["All of a sudden,","All of a sudden, the bus driver ran after me with my wallet.","突然間公車司機拿著我的錢包追了上來。"],
+["As a result,","As a result, I got everything back, even the coins.","結果我拿回了所有東西,連零錢都沒少。"],
+["Looking back,","Looking back, I realize that honesty makes the world warmer.","回頭看,我明白誠實讓世界更溫暖。"]]});
+GSC.seq.push(
+{t:"籌備校慶攤位",task:"說明你們班如何籌備校慶攤位,按先後順序寫出過程。",st:[
+["First,","First, our class chose a theme for the school festival.","首先,我們班為校慶選定主題。"],
+["After that,","After that, we shared the work and made a plan.","之後,我們分工並訂了計畫。"],
+["Meanwhile,","Meanwhile, some classmates painted the signs.","同時,有些同學在畫招牌。"],
+["By the time","By the time the festival started, everything was ready.","等到校慶開始時,一切都準備好了。"],
+["Finally,","Finally, our booth became the most popular one.","最後,我們的攤位成了最受歡迎的一個。"]]},
+{t:"週末爬山",task:"寫一次週末爬山的行程,按時間順序說明過程與結果。",st:[
+["As soon as","As soon as we got off the MRT, we started to climb.","一下捷運,我們就開始爬山。"],
+["Next,","Next, we followed a small trail for an hour.","接著,我們沿著小路走了一小時。"],
+["Meanwhile,","Meanwhile, dark clouds were gathering behind us.","同時,烏雲正在我們身後聚集。"],
+["Before long,","Before long, it began to drizzle.","不久就開始下起毛毛雨。"],
+["Finally,","Finally, we ran down the hill and reached the station, tired but happy.","最後,我們跑下山抵達車站,又累又開心。"]]});
+GSC.des.push(
+{t:"公園一景",task:"請描述一張公園的圖片:整體印象、各處景象、特色與你的感受。",st:[
+["Judging from","Judging from the picture, the park is a great place for families.","從圖片判斷,這座公園很適合家庭同遊。"],
+["On the left,","On the left, two children are flying a kite.","左邊有兩個孩子在放風箏。"],
+["In the background,","In the background, an old man is sitting under a big tree.","背景中有位老先生坐在大樹下。"],
+["It is famous for","It is famous for its beautiful cherry trees in spring.","它以春天美麗的櫻花樹聞名。"],
+["What impresses me most is that","What impresses me most is that strangers smile at each other here.","最令我印象深刻的是這裡的陌生人會互相微笑。"]]},
+{t:"我的房間",task:"向朋友介紹你的房間:整體印象、擺設、特色與你的感受。",st:[
+["seems to","My room seems to be small, but it is my favorite place.","我的房間看起來很小,卻是我最愛的地方。"],
+["On the left,","On the left, there is a desk full of books.","左邊有一張堆滿書的書桌。"],
+["In the background,","In the background, a window lets in warm sunlight.","背景有扇窗讓溫暖的陽光照進來。"],
+["Judging from","Judging from the posters on the wall, you can tell that I love music.","從牆上的海報,你看得出我愛音樂。"],
+["What impresses me most is that","What impresses me most is that it always makes me feel calm.","最令我印象深刻的是它總讓我覺得平靜。"]]});
+GSC.cmp.push(
+{t:"紙本書 vs 電子書",task:"比較紙本書與電子書,說明各自優缺點,並寫出你的選擇。",st:[
+["Compared with","Compared with e-books, paper books feel more real to many readers.","與電子書相比,紙本書讓許多讀者覺得更踏實。"],
+["On the one hand,","On the one hand, e-books are light and easy to carry.","一方面,電子書輕便、好攜帶。"],
+["On the other hand,","On the other hand, our eyes get tired after reading on a screen for hours.","另一方面,盯著螢幕看好幾個小時會讓眼睛疲勞。"],
+["In contrast,","In contrast, paper books never run out of battery.","相反地,紙本書不會沒電。"],
+["Despite","Despite the weight, I still choose paper books.","儘管比較重,我還是選紙本書。"]]},
+{t:"獨自旅行 vs 跟團",task:"比較獨自旅行與跟團旅行,說明差異並寫出你的想法。",st:[
+["Compared with","Compared with group tours, traveling alone gives us more freedom.","與跟團相比,獨自旅行給我們更多自由。"],
+["On the one hand,","On the one hand, we can decide our own schedule.","一方面,我們可以自己決定行程。"],
+["On the other hand,","On the other hand, we have to solve every problem by ourselves.","另一方面,我們得自己解決所有問題。"],
+["Similarly,","Similarly, group tours also have disadvantages, such as fixed schedules.","同樣地,跟團也有缺點,例如行程固定。"],
+["Despite","Despite the risks, I would like to travel alone once.","儘管有風險,我還是想獨自旅行一次。"]]});
+GSC.let.push(
+{t:"給朋友的道歉信",task:"你忘了和朋友的約定,請寫信道歉並提出補償。",st:[
+["I'm writing to","I'm writing to say sorry for missing our meeting yesterday.","我寫信是要為昨天沒赴約向你道歉。"],
+["I'm sorry to hear that","I'm sorry to hear that you waited for an hour in the cold.","聽到你在寒風中等了一小時,我很難過。"],
+["I really appreciate","I really appreciate your patience, and it was all my fault.","我很感謝你的耐心,這全是我的錯。"],
+["Why not","Why not let me treat you to dinner this weekend?","這個週末何不讓我請你吃晚餐?"],
+["I'm looking forward to","I'm looking forward to making it up to you.","我期待能彌補你。"]]},
+{t:"給交換學生的歡迎信",task:"寫信歡迎一位來你們學校的外國交換學生,提供建議並表達期待。",st:[
+["I'm writing to","I'm writing to welcome you to our school.","我寫信是要歡迎你來到我們學校。"],
+["I really appreciate","I really appreciate your coming all the way to Taiwan.","我很感謝你遠道來到台灣。"],
+["You'd better","You'd better bring a raincoat because it rains a lot here.","你最好帶雨衣,因為這裡常下雨。"],
+["Why not","Why not join our basketball club to make new friends?","何不加入我們的籃球社交新朋友?"],
+["Please let me know if","Please let me know if you need any help.","如果你需要任何幫助,請告訴我。"]]});
+var ALL=[];GEN.forEach(function(g){g.L.forEach(function(x){ALL.push(x);});});
+var DETAILS=[
+ {after:2,pre:"The main reason is that ",lab:"補細節 A:理由(接在立場後)"},
+ {after:3,pre:"I was so ",lab:"補細節 B:感受 so…that…(接在事件後)"},
+ {after:5,pre:"Although ",lab:"補細節 C:讓步/反面(接在感悟後)"}
+];
+
+/* ---------- 工具 ---------- */
+var app=document.getElementById("app");
+var view={name:"home"},hint=1,drafts={},prog={},tmr=null,toastT=null;
+try{var p=localStorage.getItem("wcore-prog");if(p)prog=JSON.parse(p)||{};var h=localStorage.getItem("wcore-hint");if(h)hint=+h||1;}catch(e){}
+function save(){try{localStorage.setItem("wcore-prog",JSON.stringify(prog));localStorage.setItem("wcore-hint",String(hint));}catch(e){}}
+function mark(id,k,v){prog[id]=prog[id]||{};if(!prog[id][k]||v>prog[id][k])prog[id][k]=v;save();}
+function esc(t){return String(t).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
+function full(s){return s.en.split("|").join(" ");}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function say(t){try{speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(t);u.lang="en-US";u.rate=.9;speechSynthesis.speak(u);}catch(e){}}
+function hl(s){var f=full(s),i=f.toLowerCase().indexOf(s.pat.toLowerCase());if(i<0)return esc(f);return esc(f.slice(0,i))+"<b>"+esc(f.slice(i,i+s.pat.length))+"</b>"+esc(f.slice(i+s.pat.length));}
+function toast(m){var t=document.createElement("div");t.className="toast";t.textContent=m;document.body.appendChild(t);setTimeout(function(){t.remove();},1600);}
+function go(v){if(tmr){clearInterval(tmr);tmr=null;}view=v;render();window.scrollTo(0,0);}
+function topbar(title,to){return '<div class="top"><button class="back" data-a="go" data-v="'+to+'">←</button><h2 class="grow">'+title+'</h2></div>';}
+function capFor(opt,pos0){if(/^I[ '’]/.test(opt))return opt;return (pos0?opt.charAt(0).toUpperCase():opt.charAt(0).toLowerCase())+opt.slice(1);}
+function words(t){var m=t.trim().match(/[A-Za-z0-9'’-]+/g);return m?m.length:0;}
+function zhBlock(zh){
+ if(hint===3)return "";
+ if(hint===1)return '<div class="zh">'+esc(zh)+'</div>';
+ return view.showzh?'<div class="zh">'+esc(zh)+'</div>':'<button class="back" data-a="showzh">看中文提示</button>';
+}
+function sentence(sc,i){return SC[sc].s[i];}
+
+/* ---------- 畫面 ---------- */
+function render(){({home:vHome,menu:vMenu,build:vBuild,buildDone:vBuildDone,pick:vPick,pickDone:vPickDone,write:vWrite,essay:vEssay,model:vModel,genre:vGenre,gscen:vGscen,gwrite:vGwrite,quiz:vQuiz,quizDone:vQuizDone})[view.name]();}
+
+function vHome(){
+ var h='<h1>學測作文 7 句骨幹練習</h1><div class="sub">同一套 7 句骨幹,換 12 種情境反覆練。考場先寫骨幹、再補細節,就不會離題或寫不完。</div>';
+ h+='<div class="card"><b>中文提示</b><div class="seg" style="margin-top:6px">';
+ [["1","一直顯示"],["2","按鈕才看"],["3","不顯示"]].forEach(function(o){h+='<button data-a="hint" data-v="'+o[0]+'" class="'+(hint==+o[0]?"on":"")+'">'+o[1]+'</button>';});
+ h+='</div><div class="sub" style="margin-top:6px">練熟之後,一步步把中文提示拿掉。</div></div>';
+ h+='<h2 style="margin-top:14px">情境練習(12 題)</h2><div class="grid">';
+ SC.forEach(function(c,i){var p=prog[c.id]||{};h+='<button class="sc" data-a="menu" data-v="'+i+'"><div class="em">'+c.em+'</div><b>'+c.name+'</b><small>'+(p.build?"拼✓ ":"拼· ")+(p.pick?"選"+"★".repeat(p.pick)+" ":"選· ")+(p.write?"寫✓":"寫·")+'</small></button>';});
+ h+='</div>';
+ h+='<h2 style="margin-top:16px">文體複習</h2><div class="sub">依題型整理骨幹句型,附例句與複習測驗。</div><div class="grid" style="margin-top:8px">';
+ GEN.forEach(function(g,i){var b=prog["g"+g.id];h+='<button class="sc" data-a="genre" data-v="'+i+'"><div class="em">'+g.em+'</div><b>'+g.name+'</b><small>'+(b!==undefined?"最高 "+b+"/10":"尚未測驗")+'</small></button>';});
+ h+='</div><button class="btn" data-a="startQuiz" data-v="-1">綜合複習測驗(隨機 10 題)</button>';
+ h+='<div class="card"><b>考場流程</b><ol style="margin:6px 0 0;padding-left:20px"><li>先用約 10 分鐘寫完 7 句骨幹(有頭有尾)</li><li>再插入 3 個補細節(理由、感受、反面)</li><li>最後 1 分鐘:對照題目、檢查時態與大小寫</li></ol></div>';
+ h+='<details class="card"><summary>7 句骨幹總表</summary><table class="tbl"><tr><th>句</th><th>功能</th><th>句型</th></tr>';
+ var tp=["In the first picture, / Nowadays,","In the second picture, / However,","As far as I'm concerned,","At first, … but all of a sudden,","It was not until … that…","This experience taught me that","In conclusion,"];
+ SLOTS.forEach(function(s,i){h+='<tr><td>S'+(i+1)+'</td><td>'+s.label+'</td><td>'+esc(tp[i])+'</td></tr>';});
+ h+='</table></details>';
+ app.innerHTML=h;
+}
+
+function vMenu(){
+ var c=SC[view.sc];
+ var h=topbar(c.em+" "+c.name,"home")+'<div class="card"><b>題目</b><div>'+esc(c.task)+'</div></div>';
+ h+='<button class="btn" data-a="startBuild">① 拼句:把字塊排成骨幹句</button>';
+ h+='<button class="btn" data-a="startPick">② 選句型:空格填哪個句型</button>';
+ h+='<button class="btn" data-a="startWrite">③ 限時寫作:12 分鐘 120-150 字</button>';
+ h+='<button class="btn ghost" data-a="model">看範例骨幹短文</button>';
+ app.innerHTML=h;
+}
+
+function vModel(){
+ var c=SC[view.sc],h=topbar("範例:"+c.name,"menu");
+ c.s.forEach(function(s,i){h+='<div class="card"><span class="chip">S'+(i+1)+' '+SLOTS[i].label+'</span><div class="en" style="margin-top:6px">'+hl(s)+'</div><div class="sub">'+esc(s.zh)+'</div><button class="say" data-a="sayone" data-v="'+i+'">🔊</button></div>';});
+ h+='<button class="btn" data-a="sayall">🔊 聽全文</button>';
+ app.innerHTML=h;
+}
+
+/* ① 拼句 */
+function vBuild(){
+ var c=SC[view.sc],i=view.i,s=c.s[i],ch=s.en.split("|");
+ if(view.orderFor!==i){view.orderFor=i;view.picked=[];view.state="play";view.showzh=false;view.hinted=false;
+  var o=ch.map(function(_,k){return k;});do{o=shuffle(o);}while(o.length>1&&o.every(function(v,k){return v===k;}));view.order=o;}
+ var h=topbar("① 拼句 · "+c.name,"menu");
+ h+='<div class="dots">';for(var d=0;d<7;d++)h+='<i class="'+(d<=i?"on":"")+'"></i>';h+='</div>';
+ h+='<span class="chip">S'+(i+1)+' '+SLOTS[i].label+'</span>'+zhBlock(s.zh);
+ h+='<div class="ans '+(view.state==="bad"?"bad":view.state==="ok"?"ok":"")+'">';
+ view.picked.forEach(function(k){h+='<button class="ck in" data-a="undo" data-v="'+k+'">'+esc(ch[k])+'</button>';});
+ h+='</div>';
+ var nextId=-1;
+ if(view.hinted){var okp=view.picked.every(function(k,n){return k===n;});nextId=okp?view.picked.length:-2;}
+ h+='<div class="bank">';
+ view.order.forEach(function(k){if(view.picked.indexOf(k)<0)h+='<button class="ck '+(k===nextId?"hint":"")+'" data-a="pickc" data-v="'+k+'">'+esc(ch[k])+'</button>';});
+ h+='</div>';
+ var msg="";
+ if(view.state==="ok")msg='<div class="msg ok">✓ '+esc(full(s))+'</div>';
+ else if(view.state==="bad")msg='<div class="msg bad">順序不對,再試一次</div>';
+ else if(nextId===-2)msg='<div class="msg bad">有放錯的,點答案區的字塊可以拿掉</div>';
+ h+=msg;
+ if(view.state==="ok"){h+='<button class="say" data-a="sayone" data-v="'+i+'">🔊</button><button class="btn" data-a="nextBuild">'+(i<6?"下一句 →":"完成 →")+'</button>';}
+ else{h+='<button class="say" data-a="sayone" data-v="'+i+'">🔊</button> <button class="back" data-a="hintb">提示</button>';}
+ app.innerHTML=h;
+}
+function vBuildDone(){
+ var c=SC[view.sc];mark(c.id,"build",1);
+ var h=topbar("完成!骨幹短文","menu")+'<div class="card en">';
+ c.s.forEach(function(s,i){h+=(i===2||i===6?"</div><div class='card en'>":"")+hl(s)+" ";});
+ h+='</div><button class="btn" data-a="sayall">🔊 聽全文</button><button class="btn ghost" data-a="startPick">下一步:② 選句型</button><button class="btn ghost" data-a="startWrite">或直接 ③ 限時寫作</button>';
+ app.innerHTML=h;
+}
+
+/* ② 選句型 */
+function vPick(){
+ var c=SC[view.sc],i=view.i,s=c.s[i],f=full(s);
+ if(view.orderFor!==i){view.orderFor=i;view.state="ask";view.showzh=false;
+  var pos0=f.toLowerCase().indexOf(s.pat.toLowerCase())===0;
+  var correct=capFor(s.pat,pos0);
+  view.correct=correct;view.opts=shuffle([correct].concat(SLOTS[i].dis.map(function(o){return capFor(o,pos0);})));view.bad=[];}
+ var idx=f.toLowerCase().indexOf(s.pat.toLowerCase());
+ var blank=esc(f.slice(0,idx))+"<b>＿＿＿＿＿</b>"+esc(f.slice(idx+s.pat.length));
+ var h=topbar("② 選句型 · "+c.name,"menu");
+ h+='<div class="dots">';for(var d=0;d<7;d++)h+='<i class="'+(d<=i?"on":"")+'"></i>';h+='</div>';
+ h+='<span class="chip">S'+(i+1)+' '+SLOTS[i].label+'</span>';
+ h+='<div class="card en">'+(view.state==="ok"?hl(s):blank)+'</div>'+zhBlock(s.zh);
+ view.opts.forEach(function(o,k){var cls="opt";if(view.bad.indexOf(k)>=0)cls+=" bad";if(view.state==="ok"&&o===view.correct)cls+=" ok";
+  h+='<button class="'+cls+'" data-a="opt" data-v="'+k+'" '+(view.state==="ok"||view.bad.indexOf(k)>=0?"disabled":"")+'>'+esc(o)+'</button>';});
+ if(view.state==="ok")h+='<div class="msg ok">✓ 答對了</div><button class="btn" data-a="nextPick">'+(i<6?"下一題 →":"看結果 →")+'</button>';
+ app.innerHTML=h;
+}
+function vPickDone(){
+ var c=SC[view.sc],m=view.mistakes,st=m<=2?3:m<=5?2:1;mark(c.id,"pick",st);
+ var h=topbar("② 結果","menu")+'<div class="card" style="text-align:center"><div style="font-size:40px">'+"★".repeat(st)+"☆".repeat(3-st)+'</div><div>答錯 '+m+' 次</div></div>';
+ h+='<button class="btn" data-a="startWrite">③ 限時寫作</button><button class="btn ghost" data-a="startPick">再練一次</button><button class="btn ghost" data-a="startBuild">回去拼句</button>';
+ app.innerHTML=h;
+}
+
+/* ③ 限時寫作 */
+function dget(id,pre){var d=drafts[SC[view.sc].id]||{};return d[id]!==undefined?d[id]:pre;}
+function prefixOf(i){var s=SC[view.sc].s[i];return i<2?s.pat+" ":SLOTS[i].pre;}
+function filled(v,pre){return v.trim().length>pre.trim().length+1;}
+function composeParts(){
+ var c=SC[view.sc],d=drafts[c.id]||{},P=[[],[],[]];
+ function g(id,pre){var v=(d[id]!==undefined?d[id]:"").trim();return filled(v,pre)?v:"";}
+ for(var i=0;i<7;i++){
+  var v=g("w"+i,prefixOf(i));var tgt=i<2?0:i<6?1:2;
+  if(i===6){var dc=g("d2",DETAILS[2].pre);if(dc)P[2].push(dc);}
+  if(v)P[tgt].push(v);
+  DETAILS.forEach(function(x,k){if(x.after===i&&i!==6&&k!==2){var dv=g("d"+k,x.pre);if(dv)P[1].push(dv);}});
+  if(i===5){var d2=g("d2",DETAILS[2].pre);if(d2){/* C 放在第三段開頭,已處理 */}}
+ }
+ return P.map(function(a){return a.join(" ");}).filter(function(x){return x;});
+}
+function vWrite(){
+ var c=SC[view.sc],h=topbar("③ 限時寫作 · "+c.name,"menu");
+ h+='<div class="wc"><div style="display:flex;justify-content:space-between"><span><b id="wcn">0</b> 字(目標 120-150)</span><span class="time" id="tm">12:00</span></div><div class="bar"><i id="wbar"></i></div><div class="chk" id="chk"></div></div>';
+ h+='<div class="card sub">'+esc(c.task)+'</div>';
+ h+='<button class="btn ghost" data-a="timer" id="tbtn">開始計時 12 分鐘</button>';
+ for(var i=0;i<7;i++){
+  var pre=prefixOf(i);
+  h+='<div class="lab"><span class="chip">S'+(i+1)+'</span> '+SLOTS[i].label+(SLOTS[i].tip?'<span class="sub"> · '+SLOTS[i].tip+'</span>':'')+'</div>';
+  h+='<textarea rows="2" id="w'+i+'" data-pre="'+esc(pre)+'" autocapitalize="sentences" spellcheck="false">'+esc(dget("w"+i,pre))+'</textarea>';
+  h+='<details><summary>看範例</summary><div class="en sub">'+esc(full(c.s[i]))+'</div></details>';
+  DETAILS.forEach(function(x,k){if(x.after===i){h+='<div class="lab">'+x.lab+'</div><textarea rows="2" id="d'+k+'" data-pre="'+esc(x.pre)+'" spellcheck="false">'+esc(dget("d"+k,x.pre))+'</textarea>';}});
+ }
+ h+='<button class="btn" data-a="compose">完成,合成全文</button>';
+ app.innerHTML=h;
+ app.querySelectorAll("textarea").forEach(function(t){t.addEventListener("input",function(){var id=t.id;var k=SC[view.sc].id;drafts[k]=drafts[k]||{};drafts[k][id]=t.value;stats();try{if(window.claude&&window.claude.hot&&window.claude.hot.snapshot)window.claude.hot.snapshot(function(){return {drafts:drafts};});}catch(e){}});});
+ stats();
+}
+function stats(){
+ var P=composeParts(),txt=P.join(" "),n=words(txt);
+ var a=document.getElementById("wcn");if(!a)return;a.textContent=n;
+ var b=document.getElementById("wbar");b.style.width=Math.min(100,n/150*100)+"%";b.style.background=n>=120?"var(--ok)":"var(--main)";
+ var ck="";
+ for(var i=0;i<7;i++){var el=document.getElementById("w"+i);var v=el?el.value:"";var on=filled(v,prefixOf(i));
+  if(i===3)on=on&&/all of a sudden/i.test(v);if(i===4)on=on&&/\bthat\b/i.test(v);
+  ck+='<span class="'+(on?"on":"")+'">S'+(i+1)+'</span>';}
+ document.getElementById("chk").innerHTML=ck;
+}
+function startTimer(){
+ var end=Date.now()+12*60*1000,btn=document.getElementById("tbtn");if(btn)btn.style.display="none";
+ if(tmr)clearInterval(tmr);
+ tmr=setInterval(function(){var el=document.getElementById("tm");if(!el){clearInterval(tmr);return;}
+  var r=Math.max(0,Math.round((end-Date.now())/1000));el.textContent=String(Math.floor(r/60)).padStart(2,"0")+":"+String(r%60).padStart(2,"0");
+  if(r<=60)el.style.color="var(--warn)";if(r===0){clearInterval(tmr);toast("時間到!");}},500);
+}
+function vEssay(){
+ var c=SC[view.sc],P=composeParts(),txt=P.join("\n\n"),n=words(txt);mark(c.id,"write",1);
+ var h=topbar("我的短文","write")+'<div class="card"><b>'+n+' 字</b> '+(n>=120?'<span class="chip">達標</span>':'<span class="sub">還差 '+(120-n)+' 字,回去補細節</span>')+'</div>';
+ h+='<textarea id="essayTA" rows="14" readonly>'+esc(txt)+'</textarea>';
+ h+='<button class="btn" data-a="copy">複製全文(貼給老師)</button><button class="btn ghost" data-a="go" data-v="write">回去修改</button>';
+ app.innerHTML=h;
+}
+
+
+/* 文體複習 */
+function hlp(ex,pat){var i=ex.toLowerCase().indexOf(pat.toLowerCase());if(i<0)return esc(ex);return esc(ex.slice(0,i))+"<b>"+esc(ex.slice(i,i+pat.length))+"</b>"+esc(ex.slice(i+pat.length));}
+function vGenre(){
+ var g=GEN[view.g],h=topbar(g.em+" "+g.name,"home");
+ h+='<div class="card"><div class="sub">常見題型:'+esc(g.use)+'</div><div style="margin-top:8px"><b>骨幹架構</b><br>';
+ g.flow.forEach(function(f,i){h+='<span class="chip">'+(i+1)+' '+esc(f)+'</span> ';});
+ h+='</div></div>';
+ g.L.forEach(function(x,i){h+='<div class="card"><span class="chip">'+esc(x[2])+'</span><div class="en" style="margin-top:6px">'+hlp(x[3],x[0])+'</div><div class="sub">'+esc(x[4])+'</div><button class="say" data-a="sayg" data-v="'+i+'">🔊</button></div>';});
+ h+='<button class="btn" data-a="startQuiz" data-v="'+view.g+'">複習測驗('+Math.min(10,g.L.length)+' 題)</button>';
+ h+='<h2 style="margin-top:14px">寫作模擬情境</h2><div class="sub">用這個文體的句型寫一篇短文,每題附完整例句。</div>';
+ GSC[g.id].forEach(function(c,k){h+='<button class="btn ghost" data-a="gscen" data-v="'+k+'">'+esc(c.t)+'</button>';});
+ app.innerHTML=h;
+}
+
+function gKey(){return "gw"+GEN[view.g].id+view.k;}
+function vGscen(){
+ var g=GEN[view.g],c=GSC[g.id][view.k],h=topbar(g.em+" "+c.t,"genre");
+ h+='<div class="card"><b>題目</b><div>'+esc(c.task)+'</div></div>';
+ c.st.forEach(function(x,i){h+='<div class="card"><span class="chip">'+(i+1)+' '+esc(g.flow[i])+'</span><div class="en" style="margin-top:6px">'+hlp(x[1],x[0])+'</div><div class="sub">'+esc(x[2])+'</div><button class="say" data-a="saygs" data-v="'+i+'">🔊</button></div>';});
+ h+='<button class="btn" data-a="saygall">🔊 聽全文</button><button class="btn ghost" data-a="gwrite">換我來寫</button>';
+ app.innerHTML=h;
+}
+function gPre(x){return x[1].toLowerCase().indexOf(x[0].toLowerCase())===0?x[0]+" ":"";}
+function vGwrite(){
+ var g=GEN[view.g],c=GSC[g.id][view.k],d=drafts[gKey()]||{},h=topbar("我來寫 · "+c.t,"gscen");
+ h+='<div class="wc"><span><b id="gwn">0</b> 字</span> <span class="sub">骨幹約 60 字,每步再補 1 句細節就能到 120-150 字</span><div class="bar"><i id="gbar"></i></div></div>';
+ h+='<div class="card sub">'+esc(c.task)+'</div>';
+ c.st.forEach(function(x,i){
+  var v=d["g"+i]!==undefined?d["g"+i]:gPre(x);
+  h+='<div class="lab"><span class="chip">'+(i+1)+' '+esc(g.flow[i])+'</span> 用 <b>'+esc(x[0])+'</b></div><textarea rows="2" id="g'+i+'" data-pre="'+esc(gPre(x))+'" spellcheck="false" placeholder="用 '+esc(x[0])+' 寫一句">'+esc(v)+'</textarea><details><summary>看範例</summary><div class="en sub">'+esc(x[1])+'</div></details>';
+ });
+ h+='<div class="lab">補細節(理由、感受、例子,寫在任何一步後面都可以)</div><textarea rows="3" id="gx" spellcheck="false">'+esc(d.gx||"")+'</textarea>';
+ h+='<button class="btn" data-a="gcopy">複製全文(貼給老師)</button>';
+ app.innerHTML=h;
+ app.querySelectorAll("textarea").forEach(function(t){t.addEventListener("input",function(){var k=gKey();drafts[k]=drafts[k]||{};drafts[k][t.id]=t.value;gstats();});});
+ gstats();
+}
+function gtext(){
+ var parts=[];
+ for(var i=0;i<5;i++){var e=document.getElementById("g"+i);if(!e)continue;var v=e.value.trim();if(v&&v!==e.getAttribute("data-pre").trim())parts.push(v);}
+ var x=document.getElementById("gx");if(x&&x.value.trim())parts.push(x.value.trim());
+ return parts.join(" ");
+}
+function gstats(){var n=words(gtext());var a=document.getElementById("gwn");if(!a)return;a.textContent=n;var b=document.getElementById("gbar");b.style.width=Math.min(100,n/150*100)+"%";b.style.background=n>=120?"var(--ok)":"var(--main)";}
+function vQuiz(){
+ var q=view.qs[view.q],it=q.it;
+ if(view.orderFor!==view.q){view.orderFor=view.q;view.state="ask";view.bad=[];
+  var pos0=it[3].toLowerCase().indexOf(it[0].toLowerCase())===0;
+  var comma=/,$/.test(it[0]);
+  var pool=ALL.filter(function(o){return o[1]!==it[1]&&/,$/.test(o[0])===comma&&o[0]!==it[0];});
+  var seen={},ds=[];shuffle(pool).forEach(function(o){if(ds.length<3&&!seen[o[0]]){seen[o[0]]=1;ds.push(capFor(o[0],pos0));}});
+  view.correct=capFor(it[0],pos0);view.opts=shuffle([view.correct].concat(ds));}
+ var i=it[3].toLowerCase().indexOf(it[0].toLowerCase());
+ var blank=esc(it[3].slice(0,i))+"<b>＿＿＿＿＿</b>"+esc(it[3].slice(i+it[0].length));
+ var title=view.g>=0?GEN[view.g].name+"複習":"綜合複習";
+ var h=topbar(title+" "+(view.q+1)+"/"+view.qs.length,view.g>=0?"genre":"home");
+ h+='<div class="card en">'+(view.state==="ok"?hlp(it[3],it[0]):blank)+'</div><div class="zh">'+esc(it[4])+'</div><div class="sub">功能:'+esc(it[2])+'</div>';
+ view.opts.forEach(function(o,k){var cls="opt";if(view.bad.indexOf(k)>=0)cls+=" bad";if(view.state==="ok"&&o===view.correct)cls+=" ok";
+  h+='<button class="'+cls+'" data-a="qopt" data-v="'+k+'" '+(view.state==="ok"||view.bad.indexOf(k)>=0?"disabled":"")+'>'+esc(o)+'</button>';});
+ if(view.state==="ok")h+='<div class="msg ok">✓ 答對了</div><button class="btn" data-a="nextq">'+(view.q<view.qs.length-1?"下一題 →":"看結果 →")+'</button>';
+ app.innerHTML=h;
+}
+function vQuizDone(){
+ var n=view.n,sc=view.score,key=view.g>=0?"g"+GEN[view.g].id:"gall";
+ if(prog[key]===undefined||sc>prog[key]){prog[key]=sc;save();}
+ var h=topbar("測驗結果",view.g>=0?"genre":"home")+'<div class="card" style="text-align:center"><div style="font-size:34px;font-weight:700">'+sc+' / '+n+'</div><div class="sub">一次就答對的題數</div></div>';
+ if(view.wrong.length){h+='<h2>再看一次這些</h2>';view.wrong.forEach(function(x){h+='<div class="card"><span class="chip">'+esc(x[2])+'</span><div class="en" style="margin-top:6px">'+hlp(x[3],x[0])+'</div><div class="sub">'+esc(x[4])+'</div></div>';});}
+ if(view.g>=0){h+='<h2 style="margin-top:12px">下一步:寫作模擬情境</h2>';GSC[GEN[view.g].id].forEach(function(c,k){h+='<button class="btn" data-a="gscen" data-v="'+k+'">'+esc(c.t)+'</button>';});}
+ h+='<button class="btn ghost" data-a="startQuiz" data-v="'+view.g+'">再測一次</button>';
+ app.innerHTML=h;
+}
+
+/* ---------- 事件 ---------- */
+var H={
+ gscen:function(d){go({name:"gscen",g:view.g,k:+d.v});},
+ saygs:function(d){say(GSC[GEN[view.g].id][view.k].st[+d.v][1]);},
+ saygall:function(){say(GSC[GEN[view.g].id][view.k].st.map(function(x){return x[1];}).join(" "));},
+ gwrite:function(){go({name:"gwrite",g:view.g,k:view.k});},
+ gcopy:function(){var t=gtext();if(!t){toast("還沒有內容");return;}
+  try{navigator.clipboard.writeText(t).then(function(){toast("已複製");},function(){toast("複製失敗,請長按選取");});}catch(e){toast("複製失敗,請長按選取");}},
+ genre:function(d){go({name:"genre",g:+d.v});},
+ sayg:function(d){say(GEN[view.g].L[+d.v][3]);},
+ startQuiz:function(d){var gi=+d.v,items=gi>=0?GEN[gi].L:ALL;var qs=shuffle(items).slice(0,10).map(function(it){return {it:it};});go({name:"quiz",g:gi,qs:qs,q:0,score:0,wrong:[]});},
+ qopt:function(d){var k=+d.v;if(view.state==="ok")return;
+  if(view.opts[k]===view.correct){view.state="ok";if(!view.bad.length)view.score++;say(view.qs[view.q].it[3]);}
+  else{view.bad.push(k);if(view.bad.length===1)view.wrong.push(view.qs[view.q].it);}
+  render();},
+ nextq:function(){if(view.q<view.qs.length-1){view.q++;render();window.scrollTo(0,0);}else go({name:"quizDone",g:view.g,score:view.score,n:view.qs.length,wrong:view.wrong});},
+ go:function(d){go({name:d.v,sc:view.sc,g:view.g,k:view.k,i:0});},
+ hint:function(d){hint=+d.v;save();render();},
+ menu:function(d){go({name:"menu",sc:+d.v});},
+ startBuild:function(){go({name:"build",sc:view.sc,i:0});},
+ startPick:function(){go({name:"pick",sc:view.sc,i:0,mistakes:0});},
+ startWrite:function(){go({name:"write",sc:view.sc});},
+ model:function(){go({name:"model",sc:view.sc});},
+ showzh:function(){view.showzh=true;render();},
+ sayone:function(d){say(full(SC[view.sc].s[+d.v]));},
+ sayall:function(){say(SC[view.sc].s.map(full).join(" "));},
+ hintb:function(){view.hinted=true;render();},
+ undo:function(d){if(view.state!=="play")return;view.picked=view.picked.filter(function(k){return k!==+d.v;});render();},
+ pickc:function(d){
+  if(view.state!=="play")return;var s=SC[view.sc].s[view.i],n=s.en.split("|").length;
+  view.picked.push(+d.v);
+  if(view.picked.length===n){
+   var ch=s.en.split("|"),got=view.picked.map(function(k){return ch[k];}).join(" ");
+   if(got===full(s)){view.state="ok";say(full(s));render();}
+   else{view.state="bad";render();setTimeout(function(){if(view.name==="build"&&view.state==="bad"){view.picked=[];view.state="play";render();}},800);}
+  }else render();
+ },
+ nextBuild:function(){if(view.i<6){view.i++;render();window.scrollTo(0,0);}else go({name:"buildDone",sc:view.sc});},
+ opt:function(d){
+  var k=+d.v;if(view.state==="ok")return;
+  if(view.opts[k]===view.correct){view.state="ok";say(full(SC[view.sc].s[view.i]));}
+  else{view.bad.push(k);view.mistakes++;}
+  render();
+ },
+ nextPick:function(){if(view.i<6){view.i++;render();window.scrollTo(0,0);}else go({name:"pickDone",sc:view.sc,mistakes:view.mistakes});},
+ timer:function(){startTimer();},
+ compose:function(){go({name:"essay",sc:view.sc});},
+ copy:function(){
+  var ta=document.getElementById("essayTA");
+  try{navigator.clipboard.writeText(ta.value).then(function(){toast("已複製");},function(){ta.select();toast("請長按選取後拷貝");});}
+  catch(e){ta.select();toast("請長按選取後拷貝");}
+ }
+};
+app.addEventListener("click",function(e){var b=e.target.closest("[data-a]");if(!b||b.disabled)return;var f=H[b.dataset.a];if(f)f(b.dataset);});
+
+function boot(d){if(d&&d.drafts)drafts=d.drafts;render();}
+try{var hot=window.claude&&window.claude.hot;if(hot&&hot.ready)hot.ready(boot);else boot(hot&&hot.data?hot.data:{});}catch(e){boot({});}
+</script>
+</body>
+</html>
